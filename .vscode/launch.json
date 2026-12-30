@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "ERP Pieces Auto Backend (Spring Boot)",
+      "request": "launch",
+      "mainClass": "com.entreprise.gestion.ErpPiecesAutoApplication",
+      "projectName": "erp-pieces-auto",
+      "cwd": "${workspaceFolder}/backend",
+      "env": {
+        "DB_URL": "jdbc:postgresql://localhost:5432/erp_pieces_auto",
+        "DB_USERNAME": "postgres",
+        "DB_PASSWORD": "postgres"
+      }
+    },
+    {
+      "type": "chrome",
+      "name": "ERP Pieces Auto Frontend (Angular :4200)",
+      "request": "launch",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/frontend/src"
+    }
+  ]
+}

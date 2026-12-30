@@ -1,0 +1,45 @@
+<div class="page-header">
+  <div><h1>Dépenses</h1><p class="sub">Suivi des charges d'exploitation (loyer, transport, douane, salaires, etc.)</p></div>
+  <div class="header-actions"><button class="btn btn-primary" (click)="openNew()">+ Nouvelle dépense</button></div>
+</div>
+
+<div class="panel" *ngIf="showForm">
+  <div class="panel-header"><h2>{{ editing ? 'Modifier la dépense' : 'Nouvelle dépense' }}</h2></div>
+  <div class="panel-body">
+    <div class="form-grid">
+      <div class="field"><label>Date</label><input type="date" [(ngModel)]="form.date"></div>
+      <div class="field"><label>Catégorie</label>
+        <select [(ngModel)]="form.category">
+          <option>Loyer</option><option>Transport</option><option>Frais douaniers</option><option>Fournitures</option><option>Salaires</option><option>Electricité/Eau</option><option>Marketing</option><option>Autre</option>
+        </select>
+      </div>
+      <div class="field"><label>Montant (TND)</label><input type="number" step="0.001" [(ngModel)]="form.amount"></div>
+      <div class="field"><label>Mode paiement</label>
+        <select [(ngModel)]="form.paymentMethod"><option>ESPECES</option><option>CHEQUE</option><option>VIREMENT</option><option>CARTE</option></select>
+      </div>
+      <div class="field"><label>Référence</label><input [(ngModel)]="form.reference"></div>
+      <div class="field full"><label>Description</label><input [(ngModel)]="form.description"></div>
+    </div>
+    <div class="form-actions"><button class="btn btn-primary" (click)="save()">Enregistrer</button><button class="btn" (click)="showForm=false">Annuler</button></div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-header">
+    <h2>Dépenses ({{ filtered().length }}) — Total: {{ total() | number:'1.3-3' }} TND</h2>
+    <input class="search-input" placeholder="Rechercher..." [(ngModel)]="q">
+  </div>
+  <div class="table-wrap">
+    <table class="table" *ngIf="filtered().length; else empty">
+      <thead><tr><th>Date</th><th>Catégorie</th><th>Description</th><th>Mode</th><th>Référence</th><th class="r">Montant</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let e of filtered()">
+          <td>{{ e.date | date:'dd/MM/yyyy' }}</td><td>{{ e.category }}</td><td>{{ e.description }}</td><td>{{ e.paymentMethod }}</td><td class="mono">{{ e.reference || '-' }}</td>
+          <td class="r mono">{{ n(e.amount) | number:'1.3-3' }}</td>
+          <td class="actions"><button class="btn btn-sm" (click)="edit(e)">Modifier</button><button class="btn btn-sm btn-danger" (click)="remove(e)">Suppr.</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #empty><div class="empty">Aucune dépense enregistrée.</div></ng-template>
+  </div>
+</div>
