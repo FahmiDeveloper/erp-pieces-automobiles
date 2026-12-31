@@ -4,67 +4,61 @@
       <div class="brand-mark">AP</div>
       <div>
         <div class="brand-title">AutoParts ERP</div>
-        <div class="brand-sub">Pièces auto · Stock · Vente</div>
+        <div class="brand-sub">Pièces auto &bull; Stock &bull; Vente</div>
       </div>
     </div>
 
     <div class="sidebar-group">
       <div class="nav-section">Vue générale</div>
       <nav class="nav">
-        <a routerLink="/dashboard" routerLinkActive="active"><span class="ico">◫</span> Tableau de bord</a>
+        <a routerLink="/dashboard" routerLinkActive="active"><span class="ico">&#9632;</span> Tableau de bord</a>
       </nav>
     </div>
 
     <div class="sidebar-group">
       <div class="nav-section">Gestion commerciale</div>
       <nav class="nav">
-        <a routerLink="/products" routerLinkActive="active"><span class="ico">⚙</span> Stock / Pièces</a>
-        <a routerLink="/clients" routerLinkActive="active"><span class="ico">◉</span> Clients</a>
-        <a routerLink="/suppliers" routerLinkActive="active"><span class="ico">⬒</span> Fournisseurs</a>
-        <a routerLink="/sales" routerLinkActive="active"><span class="ico">▤</span> Ventes (Devis/BL/Factures)</a>
-        <a routerLink="/purchases" routerLinkActive="active"><span class="ico">⬓</span> Achats</a>
+        <a routerLink="/products" routerLinkActive="active"><span class="ico">&#9632;</span> Stock / Pièces</a>
+        <a routerLink="/clients" routerLinkActive="active"><span class="ico">&#9632;</span> Clients</a>
+        <a routerLink="/suppliers" routerLinkActive="active"><span class="ico">&#9632;</span> Fournisseurs</a>
+        <a routerLink="/sales" routerLinkActive="active"><span class="ico">&#9632;</span> Ventes (Devis/BL/Factures)</a>
+        <a routerLink="/purchases" routerLinkActive="active"><span class="ico">&#9632;</span> Achats</a>
       </nav>
     </div>
 
     <div class="sidebar-group">
-      <div class="nav-section">Finance</div>
+      <div class="nav-section">Organisation</div>
       <nav class="nav">
-        <a routerLink="/payments" routerLinkActive="active"><span class="ico">◷</span> Paiements / Trésorerie</a>
-        <a routerLink="/expenses" routerLinkActive="active"><span class="ico">−</span> Dépenses</a>
-        <a routerLink="/reports" routerLinkActive="active"><span class="ico">▥</span> Rapports & TVA</a>
+        <a routerLink="/employees" routerLinkActive="active" *ngIf="auth.hasRole('ADMIN')"><span class="ico">&#9632;</span> Employés</a>
       </nav>
     </div>
 
-    <div class="sidebar-group">
-      <div class="nav-section">Système</div>
-      <nav class="nav">
-        <a routerLink="/settings" routerLinkActive="active"><span class="ico">⚒</span> Paramètres</a>
-      </nav>
-    </div>
+    <div class="sidebar-spacer"></div>
 
-    <div class="sidebar-footer">
-      <div class="user-box">
-        <div class="avatar">{{ (auth.user?.fullName || 'U').charAt(0) }}</div>
+    <div class="sidebar-user" *ngIf="auth.user as u">
+      <div class="user-pill">
+        <div class="avatar">{{ (u.fullName || u.username).charAt(0) }}</div>
         <div class="user-meta">
-          <div class="user-name">{{ auth.user?.fullName }}</div>
-          <div class="user-role">{{ auth.user?.role }}</div>
+          <div class="user-name">{{ u.fullName || u.username }}</div>
+          <div class="user-role">{{ u.role }}</div>
         </div>
       </div>
-      <button class="btn-logout" (click)="logout()">Déconnexion</button>
+      <button class="logout-btn" (click)="logout()">Déconnexion</button>
     </div>
   </aside>
 
-  <div class="app-main-wrap">
+  <div class="main">
     <header class="topbar">
       <div class="topbar-left">
-        <span class="topbar-title">Gestion des pièces automobiles</span>
-        <span class="topbar-pill">ERP</span>
+        <div class="page-breadcrumb">Espace de gestion</div>
+        <div class="page-date">{{ today | date:'EEEE d MMMM yyyy':'':'fr' }}</div>
       </div>
       <div class="topbar-right">
-        <span class="topbar-date">{{ today | date:'dd/MM/yyyy' }}</span>
+        <span class="env-badge">AutoParts ERP</span>
+        <div class="avatar" *ngIf="auth.user as u">{{ (u.fullName || u.username).charAt(0) }}</div>
       </div>
     </header>
-    <main class="main">
+    <main class="content">
       <router-outlet></router-outlet>
     </main>
   </div>

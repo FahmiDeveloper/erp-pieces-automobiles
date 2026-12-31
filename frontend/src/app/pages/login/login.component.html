@@ -1,16 +1,36 @@
-﻿<div class="login-page">
-  <div class="login-left">
-    <div class="login-card">
-      <div class="login-brand">
-        <div class="mark">AP</div>
+﻿<div class="auth-shell">
+  <div class="auth-hero">
+    <div class="auth-brand">
+      <div class="auth-mark">AP</div>
+      <div>
         <div class="brand-name">AutoParts ERP</div>
-        <div class="brand-tag">Gestion des pieces automobiles</div>
+        <div class="brand-tag">Gestion des pièces automobiles</div>
       </div>
+    </div>
+    <div class="hero-kicker">Logiciel de gestion atelier &amp; magasin</div>
+    <h1>Pilotez votre activité <span class="accent">pièces auto</span> en toute clarté.</h1>
+    <p>Stock, achats, ventes, facturation et trésorerie réunis dans une interface claire, rapide et fiable pour votre équipe.</p>
+    <ul class="auth-points">
+      <li><span class="dot">&#10003;</span><span>Suivi du stock, alertes minimum et références pièces.</span></li>
+      <li><span class="dot">&#10003;</span><span>Devis, bons de livraison, factures et achats maîtrisés.</span></li>
+      <li><span class="dot">&#10003;</span><span>Vue claire sur la caisse, les créances et les marges.</span></li>
+    </ul>
+  </div>
 
-      <h1>Connexion</h1>
-      <p class="intro">Accedez a votre espace de gestion (stock, ventes, achats, caisse).</p>
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-mark">AP</div>
+        <div>
+          <div class="brand-name">AutoParts ERP</div>
+          <div class="brand-tag">Espace sécurisé</div>
+        </div>
+      </div>
+      <div class="hero-kicker">Connexion</div>
+      <h2>Bon retour</h2>
+      <p class="intro">Accédez à votre espace de gestion (stock, ventes, achats, caisse).</p>
 
-      <form (ngSubmit)="submit()" #f="ngForm" class="login-form">
+      <form (ngSubmit)="submit()" #f="ngForm" class="auth-form">
         <label>Nom d'utilisateur
           <input name="username" [(ngModel)]="username" required placeholder="admin" autocomplete="username" />
         </label>
@@ -26,21 +46,8 @@
       </form>
 
       <div class="login-hint">
-        Compte par defaut : <strong>admin</strong> / <strong>admin123</strong>
+        Compte par défaut : <strong>admin</strong> / <strong>admin123</strong>
       </div>
-    </div>
-  </div>
-
-  <div class="login-right">
-    <div class="side-content">
-      <div class="side-kicker">ERP SPECIALISE PIECES AUTO</div>
-      <h2>Un poste de travail unique pour le comptoir et le back-office</h2>
-      <ul>
-        <li><span class="bullet"></span><div><strong>Catalogue pieces</strong><span>References OEM, equivalences, compatibilite vehicule, code-barres.</span></div></li>
-        <li><span class="bullet"></span><div><strong>Stock & achats</strong><span>Alertes seuil min, reception, PMP, suivi fournisseurs.</span></div></li>
-        <li><span class="bullet"></span><div><strong>Vente comptoir & facturation</strong><span>Devis, BL, facture, avoir, impression.</span></div></li>
-        <li><span class="bullet"></span><div><strong>Caisse & rapports</strong><span>Encaissements, depenses, TVA, journaux et recette.</span></div></li>
-      </ul>
     </div>
   </div>
 </div>

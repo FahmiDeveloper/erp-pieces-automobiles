@@ -1,9 +1,39 @@
-<div class="page-header">
+﻿<div class="page-header">
   <div>
+    <div class="hero-kicker">Vue d'ensemble</div>
     <h1>Tableau de bord</h1>
-    <p class="sub">Vue d'ensemble de votre activité commerciale</p>
+    <p class="sub">Pilotez vos ventes, votre stock et votre trésorerie en un coup d'œil.</p>
   </div>
-  <button class="btn" (click)="load()">Actualiser</button>
+  <div class="header-actions">
+    <button class="btn" (click)="load()">Actualiser</button>
+  </div>
+</div>
+
+<div class="hero-band">
+  <div class="hero-copy">
+    <div class="hero-kicker">AutoParts ERP</div>
+    <h1>Votre activité pièces auto, <span class="accent">claire et maîtrisée</span>.</h1>
+    <p>Suivez le chiffre d'affaires, les marges, les créances et les alertes stock depuis un tableau de bord conçu pour aller vite au quotidien.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" routerLink="/sales">Nouvelle vente</a>
+      <a class="btn" routerLink="/products">Voir le stock</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="panel-kicker">Aperçu rapide</div>
+    <div class="hero-mock" *ngIf="stats">
+      <div class="mock-stat"><strong>{{ n(stats.caMois) | number:'1.0-0' }}</strong><span>CA du mois (TND)</span></div>
+      <div class="mock-stat"><strong>{{ n(stats.margeBruteMois) | number:'1.0-0' }}</strong><span>Marge brute (TND)</span></div>
+      <div class="mock-stat"><strong>{{ stats.lowStockCount }}</strong><span>Alertes stock</span></div>
+      <div class="mock-stat"><strong>{{ stats.facturesCountMois }}</strong><span>Factures du mois</span></div>
+    </div>
+    <div class="hero-mock" *ngIf="!stats">
+      <div class="mock-stat"><strong>—</strong><span>CA du mois</span></div>
+      <div class="mock-stat"><strong>—</strong><span>Marge brute</span></div>
+      <div class="mock-stat"><strong>—</strong><span>Alertes stock</span></div>
+      <div class="mock-stat"><strong>—</strong><span>Factures du mois</span></div>
+    </div>
+  </div>
 </div>
 
 <div class="error-banner" *ngIf="error">{{ error }}</div>
@@ -47,6 +77,7 @@
   <div class="panel">
     <div class="panel-header">
       <h2>Dernières factures</h2>
+      <a class="btn btn-sm" routerLink="/sales">Voir tout</a>
     </div>
     <table class="table" *ngIf="recentSales.length; else noSales">
       <thead><tr><th>N°</th><th>Date</th><th>Client</th><th class="r">Total TTC</th><th>Statut</th></tr></thead>
@@ -66,6 +97,7 @@
   <div class="panel">
     <div class="panel-header">
       <h2>Alertes stock minimum</h2>
+      <a class="btn btn-sm" routerLink="/products">Gérer le stock</a>
     </div>
     <table class="table" *ngIf="lowStock.length; else noAlert">
       <thead><tr><th>Réf.</th><th>Article</th><th class="r">Stock</th><th class="r">Min</th></tr></thead>
@@ -78,6 +110,52 @@
         </tr>
       </tbody>
     </table>
-    <ng-template #noAlert><div class="empty ok-empty">✓ Aucun article en alerte de stock.</div></ng-template>
+    <ng-template #noAlert><div class="empty ok-empty">Aucun article en alerte de stock.</div></ng-template>
   </div>
+</div>
+
+<div class="section-head">
+  <h2>Un espace pensé pour votre métier</h2>
+  <p>Les mêmes repères visuels qu'AutoRent, adaptés à la gestion des pièces automobiles.</p>
+</div>
+
+<div class="feature-grid">
+  <div class="feature-card">
+    <div class="feature-icon">&#9638;</div>
+    <h3>Stock maîtrisé</h3>
+    <p>Références, prix d'achat/vente et alertes minimum pour éviter les ruptures.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">&#9998;</div>
+    <h3>Ventes rapides</h3>
+    <p>Devis, bons de livraison et factures dans un flux clair et cohérent.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">&#9878;</div>
+    <h3>Achats suivis</h3>
+    <p>Commandes fournisseurs et entrées stock pour garder la marge sous contrôle.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">&#9783;</div>
+    <h3>Clients & fournisseurs</h3>
+    <p>Fiches complètes, soldes et historique pour une relation commerciale nette.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">&#9881;</div>
+    <h3>Documents propres</h3>
+    <p>Numérotation, statuts et totaux TTC lisibles pour chaque document.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">&#9733;</div>
+    <h3>Vue de pilotage</h3>
+    <p>Indicateurs clés du jour, du mois et de l'année pour décider vite.</p>
+  </div>
+</div>
+
+<div class="cta-band">
+  <div>
+    <h2>Prêt à gérer la prochaine vente ?</h2>
+    <p>Créez un document ou mettez à jour votre stock en quelques clics.</p>
+  </div>
+  <a class="btn-primary" routerLink="/sales">Aller aux ventes</a>
 </div>
